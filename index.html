@@ -4,75 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#10151f;--surface:#191f2b;--surface2:#202938;--line:#303a49;--text:#f4f1e9;--muted:#9aa4b2;--lime:#c6f36b;--orange:#ff9b70;--blue:#86b7ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;padding-bottom:90px}
-.app-header{height:78px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #252d3a;position:sticky;top:0;background:rgba(16,21,31,.94);backdrop-filter:blur(14px);z-index:5}
-.brand-mark{height:38px;width:38px;border-radius:12px;background:var(--lime);color:#151b20;display:grid;place-items:center;font-size:22px;font-weight:900;font-style:italic}
-.brand-copy span,.kicker,.split-title,.last-card-top,.modal-label,.input-row label{font:500 9px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--muted)}
-.brand-copy h1{font-size:18px;letter-spacing:-.5px;margin:1px 0 0}.history-icon{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:50%;height:38px;width:38px;font-size:18px}
-main{max-width:620px;margin:0 auto;padding:22px 18px}.screen{display:none}.screen.active{display:block}
-.welcome{display:flex;justify-content:space-between;align-items:end;margin:12px 0 32px}.kicker{color:var(--lime);margin:0 0 9px}.welcome h2,.page-heading h2{font-size:clamp(30px,8vw,43px);line-height:1.06;letter-spacing:-2px;margin:0;font-weight:800}.welcome h2 em,.page-heading h2 em{font-style:normal;color:var(--lime)}
-.date-pill{font:10px 'DM Mono',monospace;color:var(--muted);border:1px solid var(--line);padding:8px 10px;border-radius:20px;white-space:nowrap}
-.split-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}.split-title small{color:#6f7a8a}
-.session-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.session-card{position:relative;min-height:165px;text-align:left;border:1px solid var(--line);border-radius:17px;padding:15px;color:var(--text);display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;transition:transform .12s}
-.session-card:active,.exercise-card:active{transform:scale(.98)}
-.session-card.upper{background:linear-gradient(145deg,#253d39,#192b2c)}.session-card.lower{background:linear-gradient(145deg,#3b3429,#27251f)}.session-card.chest{background:linear-gradient(145deg,#29374b,#1d2939)}.session-card.arms{background:linear-gradient(145deg,#3d2e3b,#2a2230)}
-.card-index{font:10px 'DM Mono',monospace;color:#cbd3d0;opacity:.65}.session-symbol{font-size:32px;line-height:1;margin:12px 0 10px;color:var(--lime)}
-.session-card strong{font-size:14px;letter-spacing:.1px}.session-card small{font-size:10px;color:#b4b9bc;margin-top:3px}.card-arrow{position:absolute;right:14px;bottom:13px;font-size:17px;color:var(--lime)}
-.add-exercise-link,.new-weight-btn{width:100%;display:flex;align-items:center;gap:13px;background:#171e29;border:1px dashed #465365;color:var(--text);border-radius:14px;padding:14px;margin-top:13px;text-align:left}
-.add-exercise-link>span:first-child,.new-weight-btn>span:first-child{width:34px;height:34px;display:grid;place-items:center;background:#29343e;color:var(--lime);border-radius:10px;font-size:20px}
-.add-exercise-link b,.new-weight-btn b{display:block;font-size:12px}.add-exercise-link small,.new-weight-btn small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.chevron{margin-left:auto;color:var(--muted);font-size:22px}
-.recent-block{margin-top:32px}.recent-block .split-title button,.quiet-btn{border:0;background:none;color:var(--lime);font:10px 'DM Mono',monospace}
-.recent-list{display:grid;gap:8px}.recent-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.recent-item b{font-size:12px}.recent-item small{font:10px 'DM Mono',monospace;color:var(--muted)}
-.back-link{border:0;background:none;color:var(--muted);padding:3px 0 18px;font:10px 'DM Mono',monospace;letter-spacing:1px}
-.page-heading{margin:8px 0 28px}.page-heading p:last-child{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}
-.exercise-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exercise-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--text);min-height:105px;display:flex;flex-direction:column;justify-content:space-between}
-.exercise-card strong{font-size:12px;line-height:1.4}.exercise-card small{font:9px 'DM Mono',monospace;color:var(--muted);margin-top:13px}.exercise-card .exercise-arrow{align-self:flex-end;color:var(--lime);font-size:17px;margin-top:-15px}
-.last-card{background:linear-gradient(135deg,#293b33,#1a2b2a);border:1px solid #42594a;border-radius:16px;padding:16px;margin:18px 0 25px}.last-card-top{display:flex;justify-content:space-between}.last-date{color:#b6c5b8}
-.last-performance{font-size:13px;margin-top:15px;line-height:1.7}.last-performance strong{font-size:25px;color:var(--lime);letter-spacing:-1px}.last-performance .no-record{font-size:12px;color:#c1c8c1}
-.weight-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.weight-option{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 8px;color:var(--text);text-align:center}.weight-option b{display:block;font-size:18px}.weight-option small{font:9px 'DM Mono',monospace;color:var(--muted);display:block;margin-top:4px}.weight-option.selected{border-color:var(--lime);background:#29372c}.new-weight-btn{margin-top:10px;border-style:solid}
-.log-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:16px}.input-row{display:grid;grid-template-columns:1fr .8fr .8fr;gap:8px}.input-row label{display:block}.input-row input,.input-row select,.modal-label input,.modal-label select{width:100%;margin-top:7px;background:#111925;color:var(--text);border:1px solid #3b4656;border-radius:10px;padding:12px;font:14px Manrope,sans-serif;min-width:0}
-.save-btn{width:100%;border:0;border-radius:11px;background:var(--lime);color:#182019;padding:15px;font:800 11px 'DM Mono',monospace;letter-spacing:1px;margin-top:13px}.save-btn span{float:right;font-size:16px;line-height:10px}.save-feedback{font-size:11px;color:var(--lime);min-height:13px;margin:8px 0 0}
-.today-sets{margin-top:27px}.today-set-list{display:grid;gap:7px}.today-set{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:11px}.today-set b{color:var(--lime)}.today-set button{background:none;border:0;color:#ef907b;font-size:17px}
-.history-list{display:grid;gap:10px}.history-day{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px}.history-day summary{cursor:pointer;display:flex;justify-content:space-between;font-size:12px;font-weight:700}.history-day summary small{font:10px 'DM Mono',monospace;color:var(--muted)}.history-line{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px;font-size:11px}.history-line b{color:var(--lime)}
-.backup-row{display:flex;gap:8px;margin-top:18px}.backup-row button,.backup-row label{flex:1;text-align:center;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:13px;border-radius:10px;font:10px 'DM Mono',monospace}.backup-row input{display:none}
-.modal{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:flex-end}.modal[hidden]{display:none}.modal-sheet{background:#1a2230;border-radius:22px 22px 0 0;border:1px solid var(--line);padding:22px 18px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:620px;margin:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{font-size:21px;margin:0}.modal-head button{border:0;background:#2b3544;color:white;border-radius:50%;width:32px;height:32px;font-size:20px}.modal-label{display:block;margin:14px 0}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:55px;padding:0 20px calc(env(safe-area-inset-bottom));background:#10151ff0;border-top:1px solid #293240;display:flex;align-items:center;gap:9px;color:#8490a0;font:9px 'DM Mono',monospace;letter-spacing:1px}.nav-dot{width:7px;height:7px;background:var(--lime);border-radius:50%}.nav-line{height:1px;background:#303b4a;flex:1}
-@media(min-width:520px){.session-card{min-height:190px;padding:19px}.exercise-grid{grid-template-columns:repeat(3,1fr)}main{padding-top:28px}}
-.workout-date-block{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:0 0 24px}.workout-date-block label{font:500 10px 'DM Mono',monospace;letter-spacing:1px;color:var(--muted)}.workout-date-block input{background:#111925;color:var(--text);border:1px solid #3b4656;border-radius:9px;padding:9px;font:12px Manrope,sans-serif}.session-card{cursor:pointer}.session-card input{position:absolute;top:13px;right:13px;width:18px;height:18px;accent-color:var(--lime)}.session-card:has(input:checked){border:2px solid var(--lime);box-shadow:0 0 0 2px #c6f36b22}.session-card.core{background:linear-gradient(145deg,#304c3d,#1d3029)}.session-card.cardio{background:linear-gradient(145deg,#293e4c,#1d2b39)}
-
-.exercise-card{overflow:hidden;position:relative;}
-.exercise-thumb{width:100%;height:112px;object-fit:contain;background:#fff;border-radius:9px;margin:0 0 11px;}
-.detail-exercise-image{background:#fff;border-radius:15px;padding:8px;margin:-12px 0 18px;overflow:hidden;}
-.detail-exercise-image[hidden]{display:none;}
-.detail-exercise-image img{display:block;width:100%;max-height:330px;object-fit:contain;margin:auto;}
-
-.exercise-card-wrap{position:relative;min-width:0}.exercise-card-wrap .exercise-card{width:100%;height:100%;padding-top:38px}.edit-exercise-btn{position:absolute;top:7px;right:7px;z-index:2;border:1px solid #536071;background:#202b39;color:var(--lime);border-radius:8px;width:29px;height:27px;font-size:16px}.edit-detail-btn{display:block;margin:10px auto 2px;border:1px solid #64715a;background:#263329;color:var(--lime);padding:9px 14px;border-radius:9px;font:10px 'DM Mono',monospace;letter-spacing:.5px}.photo-preview{background:#111925;border:1px dashed #485467;border-radius:10px;min-height:45px;padding:8px;text-align:center;color:var(--muted);font-size:11px}.photo-preview img{max-width:100%;max-height:180px;object-fit:contain;display:block;margin:auto}.modal-label input[type=file]{font-size:11px;padding:9px}
-
-.input-row label[hidden]{display:none}
-
-.storage-note{font-size:10px;color:#a7c58a;margin:8px 2px 14px}
-.data-link{width:100%;display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#202a36;color:var(--lime);font:10px 'DM Mono',monospace;letter-spacing:1px}
-.backup-help{font-size:11px;line-height:1.6;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px;margin:12px 0}
-.delete-exercise-btn{width:100%;margin-top:10px;padding:13px;border:1px solid #8e514b;border-radius:10px;background:#3a2528;color:#ff9b91;font:10px 'DM Mono',monospace;letter-spacing:1px}
-
-.install-app-btn{width:100%;margin:8px 0 12px;padding:14px;border:1px solid #61734b;border-radius:11px;background:#29372c;color:var(--lime);font:10px 'DM Mono',monospace;letter-spacing:1px;text-align:left;display:flex;justify-content:space-between}.install-app-btn[hidden]{display:none}
-.report-panel{margin-top:22px;padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.report-copy{font-size:11px;line-height:1.55;color:var(--muted)}.report-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.report-filters label{font:10px 'DM Mono',monospace;color:var(--muted)}.report-filters input{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #3b4656;border-radius:9px;background:#111925;color:var(--text);font:12px Manrope,sans-serif;min-width:0}.report-actions button{font-size:9px}
-@media(max-width:380px){main{padding-left:13px;padding-right:13px}.input-row{grid-template-columns:1fr 1fr}.input-row label:first-child{grid-column:1/-1}.date-pill{font-size:9px}.welcome{gap:8px}}
-
-
-.boot-splash{position:fixed;inset:0;z-index:20;display:grid;place-content:center;text-align:center;background:var(--bg);color:var(--lime);font-weight:800;font-size:32px;letter-spacing:-1px}
-.boot-splash small{display:block;margin-top:10px;color:var(--muted);font:11px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px}
-body.ready .boot-splash{display:none}
-</style>
+<link rel="stylesheet" href="styles.css">
 <title>RepLog</title>
 </head>
 <body>
@@ -82,7 +17,6 @@ body.ready .boot-splash{display:none}
   <button class="history-icon" id="historyBtn" aria-label="Workout history">↗</button>
 </header>
 
-<div id="bootSplash" class="boot-splash" role="status">RepLog<br><small>Preparing your workout space…</small></div>
 <main>
   <section id="homeScreen" class="screen active">
     <div class="welcome">
@@ -103,7 +37,7 @@ body.ready .boot-splash{display:none}
       <label class="session-card cardio"><input type="checkbox" data-group-check value="CARDIO"><span class="card-index">06</span><span class="session-symbol">⌁</span><strong>CARDIO</strong><small>Conditioning</small></label>
     </div>
     <p id="startFeedback" class="save-feedback"></p>
-    <p class="storage-note">✓ Saved on this phone · works offline after first load.</p>
+    <p class="storage-note">✓ Changes are saved automatically on this device.</p>
     <button id="startWorkoutBtn" class="save-btn">CONTINUE TO EXERCISES <span>↗</span></button>
     <button class="add-exercise-link" id="addExerciseHome"><span>＋</span><span><b>Add a new exercise</b><small>Add it to your exercise library</small></span><span class="chevron">›</span></button>
     <button class="data-link" id="dataBackupHome">DATA, BACKUP & REPORTS <span>↗</span></button>

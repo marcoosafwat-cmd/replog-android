@@ -18,13 +18,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "id": "./",
-  "description": "Private, offline-first personal gym workout tracker.",
-  "orientation": "portrait",
-  "categories": [
-    "health",
-    "fitness",
-    "productivity"
   ]
 }
