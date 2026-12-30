@@ -82,6 +82,7 @@ async function initData(){
   if(!all.meta.migrated){await migrate();all=await readAll()}
   Object.assign(state,all);
   if(!state.meta.v6merged)await mergeV6();
+  await syncSourceCatalog();
   const wrong=state.exercises.filter(e=>e.asset&&fixAsset(e.asset)!==e.asset);
   if(wrong.length){await write(wrong.map(e=>['exercises','put',{...e,asset:fixAsset(e.asset)}]));await reload()}
 }
@@ -97,6 +98,22 @@ async function mergeV6(){
   }
   await write(ops);await reload();
 }
+// Apply the bundled exercise catalog once per source release. Existing workout
+// records and user-uploaded photos remain untouched. Catalog metadata/photos
+// are refreshed to match the checked-in source snapshot.
+async function syncSourceCatalog(){
+  const marker='sourceCatalog20261230';
+  if(state.meta[marker])return;
+  const ops=[];
+  for(const src of SOURCE_EXERCISES){
+    const current=state.exercises.find(e=>e.name===src.name);
+    ops.push(['exercises','put',{...src,groups:[...src.groups]}]);
+    if(src.asset && state.images[src.name]) ops.push(['images','delete',src.name]);
+  }
+  ops.push(['meta','put',true,marker]);
+  await write(ops); await reload();
+}
+
 async function reload(){Object.assign(state,await readAll())}
 
 function makeBackup(){return {app:'RepLog',format:2,exportedAt:new Date().toISOString(),records:state.records,exercises:state.exercises,images:state.images}}

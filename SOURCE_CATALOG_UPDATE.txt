@@ -1,0 +1,3 @@
+Exercise catalog source updated from replog-backup-2026-12-30.json.
+35 exercises; 5 embedded backup images extracted into assets/exercises.
+No workout records were imported into source. Existing IndexedDB records are preserved.
