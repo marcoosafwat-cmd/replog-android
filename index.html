@@ -5,117 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
 <title>RepLog</title>
 </head>
 <body>
+<button id="update" class="banner" hidden>New version ready. Tap to update.</button>
+<div id="fatal" class="fatal" hidden><p id="fatalText"></p><button id="rescue" class="primary">Download old data</button></div>
 <header class="app-header">
   <div class="brand-mark">R</div>
-  <div class="brand-copy"><span>YOUR TRAINING SPACE</span><h1>RepLog</h1></div>
+  <div class="brand-copy"><span>YOUR TRAINING SPACE</span><b>RepLog</b></div>
   <button class="history-icon" id="historyBtn" aria-label="Workout history">↗</button>
 </header>
-
 <main>
-  <section id="homeScreen" class="screen active">
-    <div class="welcome">
-      <div><p class="kicker">LET'S GET TO WORK</p><h2>Start your<br><em>workout log.</em></h2></div>
-      <div class="date-pill" id="todayDate"></div>
-    </div>
-    <div class="workout-date-block">
-      <label for="workoutDate">WORKOUT DATE</label>
-      <input id="workoutDate" type="date">
-    </div>
-    <div class="split-title"><span>CHOOSE WORKOUT TYPES</span><small>SELECT ALL THAT APPLY</small></div>
-    <div class="session-grid">
-      <label class="session-card upper"><input type="checkbox" data-group-check value="UPPER"><span class="card-index">01</span><span class="session-symbol">↟</span><strong>UPPER</strong><small>Upper body</small></label>
-      <label class="session-card lower"><input type="checkbox" data-group-check value="LOWER"><span class="card-index">02</span><span class="session-symbol">⌁</span><strong>LOWER</strong><small>Lower body</small></label>
-      <label class="session-card chest"><input type="checkbox" data-group-check value="CHEST & BACK"><span class="card-index">03</span><span class="session-symbol">◫</span><strong>CHEST & BACK</strong><small>Push + pull</small></label>
-      <label class="session-card arms"><input type="checkbox" data-group-check value="ARMS & SHOULDERS"><span class="card-index">04</span><span class="session-symbol">✳</span><strong>ARMS & SHOULDERS</strong><small>Details & strength</small></label>
-      <label class="session-card core"><input type="checkbox" data-group-check value="CORE"><span class="card-index">05</span><span class="session-symbol">◎</span><strong>CORE</strong><small>Abs & stability</small></label>
-      <label class="session-card cardio"><input type="checkbox" data-group-check value="CARDIO"><span class="card-index">06</span><span class="session-symbol">⌁</span><strong>CARDIO</strong><small>Conditioning</small></label>
-    </div>
-    <p id="startFeedback" class="save-feedback"></p>
-    <p class="storage-note">✓ Changes are saved automatically on this device.</p>
-    <button id="startWorkoutBtn" class="save-btn">CONTINUE TO EXERCISES <span>↗</span></button>
-    <button class="add-exercise-link" id="addExerciseHome"><span>＋</span><span><b>Add a new exercise</b><small>Add it to your exercise library</small></span><span class="chevron">›</span></button>
-    <button class="data-link" id="dataBackupHome">DATA, BACKUP & REPORTS <span>↗</span></button>
-    <button class="install-app-btn" id="installAppBtn" hidden>INSTALL REPLOG ON THIS PHONE <span>＋</span></button>
-    <div class="recent-block">
-      <div class="split-title"><span>RECENT ACTIVITY</span><button id="allHistoryBtn">VIEW ALL ↗</button></div>
-      <div id="recentSessions" class="recent-list"></div>
-    </div>
-  </section>
+<section id="home" class="screen active">
+  <div class="welcome">
+    <div><p class="kicker">LET'S GET TO WORK</p><h1>Start your<br><em>workout log.</em></h1></div>
+    <div class="date-pill" id="todayPill"></div>
+  </div>
+  <button id="reminder" class="banner" hidden></button>
+  <label class="datebar">WORKOUT DATE<input id="date" type="date"></label>
+  <div class="split-title"><span>CHOOSE WORKOUT TYPES</span><small>SELECT ALL THAT APPLY</small></div>
+  <div id="groups" class="grid"></div>
+  <div class="dock"><button id="go" class="primary">CONTINUE TO EXERCISES ↗</button></div>
+  <button class="add-link" data-add><span>＋</span><span><b>Add a new exercise</b><small>Add it to your exercise library</small></span></button>
+  <button class="secondary" id="dataLink">DATA, BACKUP &amp; REPORTS ↗</button>
+  <button class="secondary" id="install" hidden>INSTALL REPLOG ON THIS PHONE ＋</button>
+  <div class="split-title recent-title"><span>RECENT ACTIVITY</span><button class="back" id="allHistory">VIEW ALL ↗</button></div>
+  <div id="recent"></div>
+</section>
 
-  <section id="exerciseScreen" class="screen">
-    <button class="back-link" id="backHome">← BACK TO SESSIONS</button>
-    <div class="page-heading"><p class="kicker">YOUR SESSION</p><h2 id="sessionTitle">LOWER</h2><p>Choose an exercise to see your previous performance.</p></div>
-    <div class="split-title"><span>EXERCISES</span><small id="exerciseCount"></small></div>
-    <div id="exerciseCards" class="exercise-grid"></div>
-    <button class="add-exercise-link" id="addExerciseFromList"><span>＋</span><span><b>Add a new exercise</b><small>Add to this session</small></span><span class="chevron">›</span></button>
-  </section>
+<section id="list" class="screen">
+  <button class="back" data-back>← Back</button>
+  <h1 id="listTitle"></h1><p class="muted" id="listDate"></p>
+  <div id="cards" class="grid"></div>
+  <button class="secondary" data-add>＋ Add exercise</button>
+</section>
 
-  <section id="detailScreen" class="screen">
-    <button class="back-link" id="backExercises">← BACK TO EXERCISES</button>
-    <div class="page-heading"><p class="kicker" id="detailGroup">LOWER</p><h2 id="detailExercise">Leg Press</h2><p>Pick up where you left off, or log a new weight.</p></div>
-    <div id="detailExerciseImage" class="detail-exercise-image" hidden></div>
-    <div class="last-card">
-      <div class="last-card-top"><span>LAST PERFORMANCE</span><span class="last-date" id="lastDate">—</span></div>
-      <div id="lastPerformance" class="last-performance"></div>
-    </div>
-    <div class="split-title"><span>CHOOSE YOUR WEIGHT</span><small>02 / 02</small></div>
-    <div id="weightOptions" class="weight-options"></div>
-    <div class="new-weight-row">
-      <button id="newWeightBtn" class="new-weight-btn"><span>＋</span><span><b>NEW WEIGHT</b><small>Enter a different weight</small></span><span class="chevron">›</span></button>
-    </div>
-    <div id="logPanel" class="log-panel" hidden>
-      <div class="split-title"><span>LOG YOUR SET</span><button id="cancelLog" class="quiet-btn">CANCEL</button></div>
-      <div class="input-row">
-        <label><span id="valueLabel">WEIGHT</span><input id="weightInput" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 80"></label>
-        <label>UNIT<select id="unitInput"><option value="lb">LB</option><option value="kg">KG</option><option value="plates">PLATES</option><option value="min">MIN</option><option value="sec">SEC</option><option value="reps">REPS</option></select></label>
-        <label>REPS<input id="repsInput" type="number" inputmode="numeric" min="1" placeholder="12"></label>
-      </div>
-      <button id="saveSetBtn" class="save-btn">SAVE SET <span>↗</span></button>
-      <p id="saveFeedback" class="save-feedback"></p>
-    </div>
-    <div class="today-sets">
-      <div class="split-title"><span>TODAY'S SETS</span><small id="todaySetCount">0 SETS</small></div>
-      <div id="exerciseTodayLog" class="today-set-list"></div>
-    </div>
-  </section>
+<section id="detail" class="screen">
+  <div class="bar"><button class="back" data-back>← Back</button><button class="back" id="editThis">Edit exercise</button></div>
+  <h1 id="name"></h1>
+  <img id="photo" alt="Exercise demonstration">
+  <div id="last" class="panel"></div>
+  <form id="log" class="panel" novalidate>
+    <div id="chips" class="chips"></div>
+    <div id="fields" class="fields"></div>
+    <label>Superset with<select id="superset" name="superset"></select></label>
+    <label>Note<input id="note" name="note" maxlength="200" autocomplete="off"></label>
+    <button class="primary">Save</button>
+  </form>
+  <h2 id="todayTitle"></h2><div id="todaySets"></div>
+</section>
 
-  <section id="historyScreen" class="screen">
-    <button class="back-link" id="historyBack">← BACK</button>
-    <div class="page-heading"><p class="kicker">YOUR PROGRESS</p><h2>TRAINING<br><em>HISTORY</em></h2></div>
-    <div id="historyList" class="history-list"></div>
-    <p class="backup-help">Your workout log and custom exercise photos are stored on this device. Export a backup regularly to keep a copy, or import a previous backup to restore it.</p>
-    <div class="backup-row"><button id="exportBtn">EXPORT BACKUP</button><label>IMPORT BACKUP<input id="importFile" type="file" accept="application/json"></label></div>
-    <section class="report-panel">
-      <div class="split-title"><span>WORKOUT REPORT</span><small>FOR YOUR LAPTOP</small></div>
-      <p class="report-copy">Choose a period, then export a spreadsheet-friendly CSV or open a print-ready report (you can save it as PDF).</p>
-      <div class="report-filters">
-        <label>FROM<input id="reportFrom" type="date"></label>
-        <label>TO<input id="reportTo" type="date"></label>
-      </div>
-      <div class="backup-row report-actions"><button id="reportCsvBtn">EXPORT CSV</button><button id="reportPrintBtn">PRINT / SAVE PDF</button></div>
-    </section>
-  </section>
+<section id="history" class="screen"><p class="kicker">YOUR PROGRESS</p><h1>TRAINING<br><em>HISTORY</em></h1><div id="days"></div></section>
+
+<section id="reports" class="screen">
+  <p class="kicker">YOUR PROGRESS</p><h1>TRAINING<br><em>REPORTS</em></h1>
+  <label>Period<select id="month"></select></label>
+  <div class="three"><button class="secondary" data-report="pdf">PDF</button><button class="secondary" data-report="sets">CSV: all sets</button><button class="secondary" data-report="summary">CSV: summary</button></div>
+  <h2>Monthly summary</h2><table id="monthly"></table>
+  <h2>Weight progression</h2><div id="progress"></div>
+</section>
+
+<section id="library" class="screen">
+  <p class="kicker">EXERCISE LIBRARY</p><h1>YOUR<br><em>EXERCISES</em></h1>
+  <input id="search" type="search" placeholder="Search" aria-label="Search exercises">
+  <button class="secondary" data-add>＋ Add exercise</button>
+  <div id="catalog"></div><div id="deleted"></div>
+</section>
+
+<section id="backup" class="screen">
+  <p class="kicker">YOUR DATA</p><h1>BACKUP &amp;<br><em>RESTORE</em></h1>
+  <div class="panel"><p id="stats"></p><p class="muted" id="lastBackup"></p>
+    <button id="export" class="primary">Export backup</button>
+    <p class="muted">Saves one file to your Downloads. Upload it to Google Drive to keep a copy off the phone.</p></div>
+  <div class="panel"><b>Restore</b><p class="muted">Replaces everything on this phone with the backup. The file is checked first. Old v4 backups also work.</p>
+    <label class="secondary file">Choose backup file<input id="import" type="file" accept=".json,application/json"></label></div>
+  <div class="panel"><p class="muted" id="persist"></p><button id="askPersist" class="secondary">Ask for protected storage</button></div>
+</section>
 </main>
 
-<div id="modal" class="modal" hidden>
-  <div class="modal-sheet">
-    <div class="modal-head"><div><p class="kicker">EXERCISE LIBRARY</p><h3 id="modalTitle">Add an exercise</h3></div><button id="closeModal">×</button></div>
-    <label class="modal-label">EXERCISE NAME<input id="newExerciseName" placeholder="e.g. Bulgarian Split Squat" maxlength="48"></label>
-    <label class="modal-label">ADD TO SESSION<select id="newExerciseGroup"></select></label>
-    <label class="modal-label">EXERCISE PHOTO<input id="exercisePhoto" type="file" accept="image/*"></label>
-    <div id="photoPreview" class="photo-preview"></div>
-    <button id="confirmAddExercise" class="save-btn">ADD EXERCISE <span>↗</span></button>
-    <button id="deleteExerciseBtn" class="delete-exercise-btn" hidden>DELETE EXERCISE</button>
-    <p id="modalFeedback" class="save-feedback"></p>
-  </div>
+<div id="sheet" class="sheet" hidden>
+  <form id="exForm" novalidate>
+    <div class="bar"><b id="sheetTitle"></b><button type="button" class="back" id="exClose">Close</button></div>
+    <label>Name<input id="exName" maxlength="48" autocomplete="off"></label>
+    <label>Logs as<select id="exType"><option value="strength">Strength (weight, reps, sets)</option><option value="core">Core (duration, reps, weight)</option><option value="cardio">Cardio (duration, speed, incline…)</option></select></label>
+    <fieldset><legend>Categories</legend><div id="exGroups" class="grid"></div></fieldset>
+    <label>Photo<input id="exPhoto" type="file" accept="image/*"></label>
+    <img id="preview" alt="Exercise photo preview" hidden>
+    <button class="primary">Save exercise</button>
+    <button type="button" class="danger" id="exDelete">Delete exercise</button>
+  </form>
 </div>
-<nav class="bottom-nav"><span class="nav-dot"></span><span>REPLOG</span><span class="nav-line"></span><span id="bottomDate"></span></nav>
+
+<nav>
+  <button data-tab="home" class="on">Workout</button><button data-tab="history">History</button><button data-tab="reports">Reports</button><button data-tab="library">Exercises</button><button data-tab="backup">Backup</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<script src="catalog.js"></script>
+<script src="data.js"></script>
+<script src="reports.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

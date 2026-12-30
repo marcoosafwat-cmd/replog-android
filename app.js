@@ -1,181 +1,304 @@
-const DEFAULT_CATALOG={"UPPER": ["Chest Press Machine", "Dumbbell Bench Press", "Lat Pulldown", "Wide Grip Row", "Shoulder Press", "Lateral Raises – DB", "Biceps Curl Machine", "Triceps Rope Pushdown", "Face Pull Rope"], "LOWER": ["Leg Press", "Leg Extension", "Seated Leg Curl", "Hip Adduction", "Horizontal Calf Raise", "Side Lunges", "Glute Bridge"], "CHEST & BACK": ["Dumbbell Bench Press", "Bench Press", "Chest Press Machine", "High-to-Low Chest Cable Fly", "Low-to-High Chest Cable", "Lat Pulldown", "Wide Grip Row", "Close-Grip Seated Row", "Dumbbell Row", "Lower Back Machine"], "ARMS & SHOULDERS": ["Triceps (exercise not specified)", "Shoulder Press", "Lateral Raises – DB", "Front Raises – Bar", "Reverse Pec Deck", "Preacher Curl", "Dumbbell Biceps Curl", "Biceps Curl Machine", "Triceps Rope Pushdown", "Single Arm Overhead DB Triceps Extension", "Face Pull Rope"], "CORE": ["Dead Bug", "Side Plank"], "CARDIO": ["Treadmill", "Stationary Bike", "Elliptical", "Rowing Machine", "Stair Climber"]};
-const EXERCISE_IMAGES={
- 'Lat Pulldown':'./assets/exercises/lat-pulldown.webp',
- 'Triceps Rope Pushdown':'./assets/exercises/triceps-rope-pushdown-new.webp',
- 'Dumbbell Bench Press':'./assets/exercises/dumbbell-bench-press.webp',
- 'Single Arm Overhead DB Triceps Extension':'./assets/exercises/single-arm-overhead-db-triceps-extension.webp',
- 'Face Pull Rope':'./assets/exercises/face-pull-rope-new.webp',
- 'Low-to-High Chest Cable':'./assets/exercises/low-to-high-chest-cable.webp',
- 'Dumbbell Biceps Curl':'./assets/exercises/dumbbell-biceps-curl-new.webp',
- 'High-to-Low Chest Cable Fly':'./assets/exercises/high-to-low-chest-cable-fly.webp',
- 'Leg Extension':'./assets/exercises/leg-extension-new.webp',
- 'Reverse Pec Deck':'./assets/exercises/reverse-pec-deck.webp',
- 'Wide Grip Row':'./assets/exercises/wide-grip-row.webp', // Lat Bar; also replaces the former generic Seated Row name
- 'Close-Grip Seated Row':'./assets/exercises/close-grip-seated-row-new.webp',
- 'Lateral Raises – DB':'./assets/exercises/dumbbell-lateral-raise.webp',
- 'Side Lunges':'./assets/exercises/side-lunges.webp',
- 'Preacher Curl':'./assets/exercises/preacher-curl-machine.webp',
- 'Hip Adduction':'./assets/exercises/hip-adduction.webp',
- 'Chest Press Machine':'./assets/exercises/chest-press-machine.webp',
- 'Lower Back Machine':'./assets/exercises/lower-back-machine.webp',
- 'Leg Press':'./assets/exercises/leg-press.webp',
- 'Seated Leg Curl':'./assets/exercises/seated-leg-curl.webp',
- 'Dumbbell Row':'./assets/exercises/dumbbell-row.webp',
- 'Side Plank':'./assets/exercises/side-plank.webp',
- 'Treadmill':'./assets/exercises/treadmill.webp',
- 'Biceps Curl Machine':'./assets/exercises/biceps-curl-machine.webp',
- 'Horizontal Calf Raise':'./assets/exercises/horizontal-calf-raise.webp',
- 'Dead Bug':'./assets/exercises/dead-bug.webp',
-};
-function exerciseImage(name){return (db.exerciseImages&&db.exerciseImages[name])||EXERCISE_IMAGES[name]||""}
-const SEED_HISTORY=[{"id":"old-2026-12-14-1","date":"2026-12-14","session":"LOWER","exercise":"Leg Extension","weight":55,"unit":"lb","reps":10,"created":"2026-12-14T01:00:00Z"},{"id":"old-2026-12-14-2","date":"2026-12-14","session":"LOWER","exercise":"Leg Extension","weight":80,"unit":"lb","reps":12,"created":"2026-12-14T02:00:00Z"},{"id":"old-2026-12-14-3","date":"2026-12-14","session":"LOWER","exercise":"Leg Extension","weight":80,"unit":"lb","reps":12,"created":"2026-12-14T03:00:00Z"},{"id":"old-2026-12-14-4","date":"2026-12-14","session":"LOWER","exercise":"Leg Press","weight":110,"unit":"lb","reps":10,"created":"2026-12-14T01:00:00Z"},{"id":"old-2026-12-14-5","date":"2026-12-14","session":"LOWER","exercise":"Seated Leg Curl","weight":100,"unit":"lb","reps":10,"created":"2026-12-14T01:00:00Z"},{"id":"old-2026-12-14-6","date":"2026-12-14","session":"LOWER","exercise":"Horizontal Calf Raise","weight":70,"unit":"lb","reps":15,"created":"2026-12-14T01:00:00Z"},{"id":"old-2026-12-14-7","date":"2026-12-14","session":"LOWER","exercise":"Horizontal Calf Raise","weight":70,"unit":"lb","reps":15,"created":"2026-12-14T02:00:00Z"},{"id":"old-2026-12-14-8","date":"2026-12-14","session":"LOWER","exercise":"Hip Adduction","weight":85,"unit":"lb","reps":15,"created":"2026-12-14T01:00:00Z"},{"id":"old-2026-12-14-9","date":"2026-12-14","session":"LOWER","exercise":"Hip Adduction","weight":85,"unit":"lb","reps":15,"created":"2026-12-14T02:00:00Z"},{"id":"old-2026-12-15-10","date":"2026-12-15","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":55,"unit":"lb","reps":12,"created":"2026-12-15T01:00:00Z"},{"id":"old-2026-12-15-11","date":"2026-12-15","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":70,"unit":"lb","reps":12,"created":"2026-12-15T02:00:00Z"},{"id":"old-2026-12-15-12","date":"2026-12-15","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":70,"unit":"lb","reps":12,"created":"2026-12-15T03:00:00Z"},{"id":"old-2026-12-15-13","date":"2026-12-15","session":"CHEST & BACK","exercise":"Dumbbell Bench Press","weight":7.5,"unit":"kg","reps":12,"created":"2026-12-15T01:00:00Z"},{"id":"old-2026-12-15-14","date":"2026-12-15","session":"CHEST & BACK","exercise":"Dumbbell Bench Press","weight":7.5,"unit":"kg","reps":12,"created":"2026-12-15T02:00:00Z"},{"id":"old-2026-12-15-15","date":"2026-12-15","session":"CHEST & BACK","exercise":"Dumbbell Bench Press","weight":10,"unit":"kg","reps":10,"created":"2026-12-15T03:00:00Z"},{"id":"old-2026-12-16-16","date":"2026-12-16","session":"ARMS & SHOULDERS","exercise":"Shoulder Press","weight":30,"unit":"lb","reps":8,"created":"2026-12-16T01:00:00Z"},{"id":"old-2026-12-16-17","date":"2026-12-16","session":"ARMS & SHOULDERS","exercise":"Biceps Curl Machine","weight":50,"unit":"lb","reps":12,"created":"2026-12-16T01:00:00Z"},{"id":"old-2026-12-16-18","date":"2026-12-16","session":"ARMS & SHOULDERS","exercise":"Triceps Rope Pushdown","weight":15,"unit":"lb","reps":15,"created":"2026-12-16T01:00:00Z"},{"id":"old-2026-12-16-19","date":"2026-12-16","session":"ARMS & SHOULDERS","exercise":"Face Pull Rope","weight":15,"unit":"lb","reps":15,"created":"2026-12-16T01:00:00Z"},{"id":"old-2026-12-16-20","date":"2026-12-16","session":"ARMS & SHOULDERS","exercise":"Dumbbell Biceps Curl","weight":10,"unit":"kg","reps":10,"created":"2026-12-16T01:00:00Z"},{"id":"old-2026-12-20-21","date":"2026-12-20","session":"CHEST & BACK","exercise":"Dumbbell Bench Press","weight":10,"unit":"kg","reps":12,"created":"2026-12-20T01:00:00Z"},{"id":"old-2026-12-20-22","date":"2026-12-20","session":"CHEST & BACK","exercise":"Dumbbell Bench Press","weight":10,"unit":"kg","reps":12,"created":"2026-12-20T02:00:00Z"},{"id":"old-2026-12-20-23","date":"2026-12-20","session":"CHEST & BACK","exercise":"Dumbbell Bench Press","weight":12.5,"unit":"kg","reps":8,"created":"2026-12-20T03:00:00Z"},{"id":"old-2026-12-20-24","date":"2026-12-20","session":"CHEST & BACK","exercise":"Wide Grip Row","weight":85,"unit":"lb","reps":12,"created":"2026-12-20T01:00:00Z"},{"id":"old-2026-12-20-25","date":"2026-12-20","session":"CHEST & BACK","exercise":"Wide Grip Row","weight":85,"unit":"lb","reps":12,"created":"2026-12-20T02:00:00Z"},{"id":"old-2026-12-20-26","date":"2026-12-20","session":"CHEST & BACK","exercise":"Wide Grip Row","weight":85,"unit":"lb","reps":12,"created":"2026-12-20T03:00:00Z"},{"id":"old-2026-12-20-27","date":"2026-12-20","session":"CHEST & BACK","exercise":"High-to-Low Chest Cable Fly","weight":10,"unit":"lb","reps":12,"created":"2026-12-20T01:00:00Z"},{"id":"old-2026-12-20-28","date":"2026-12-20","session":"CHEST & BACK","exercise":"High-to-Low Chest Cable Fly","weight":10,"unit":"lb","reps":12,"created":"2026-12-20T02:00:00Z"},{"id":"old-2026-12-20-29","date":"2026-12-20","session":"CHEST & BACK","exercise":"High-to-Low Chest Cable Fly","weight":10,"unit":"lb","reps":12,"created":"2026-12-20T03:00:00Z"},{"id":"old-2026-12-20-30","date":"2026-12-20","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":65,"unit":"lb","reps":10,"created":"2026-12-20T01:00:00Z"},{"id":"old-2026-12-20-31","date":"2026-12-20","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":65,"unit":"lb","reps":10,"created":"2026-12-20T02:00:00Z"},{"id":"old-2026-12-20-32","date":"2026-12-20","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":65,"unit":"lb","reps":10,"created":"2026-12-20T03:00:00Z"},{"id":"old-2026-12-20-33","date":"2026-12-20","session":"CHEST & BACK","exercise":"Dumbbell Row","weight":10,"unit":"kg","reps":10,"created":"2026-12-20T01:00:00Z"},{"id":"old-2026-12-20-34","date":"2026-12-20","session":"CHEST & BACK","exercise":"Dumbbell Row","weight":10,"unit":"kg","reps":10,"created":"2026-12-20T02:00:00Z"},{"id":"old-2026-12-20-35","date":"2026-12-20","session":"CHEST & BACK","exercise":"Lower Back Machine","weight":85,"unit":"lb","reps":15,"created":"2026-12-20T01:00:00Z"},{"id":"old-2026-12-20-36","date":"2026-12-20","session":"CHEST & BACK","exercise":"Lower Back Machine","weight":95,"unit":"lb","reps":15,"created":"2026-12-20T02:00:00Z"},{"id":"old-2026-12-22-37","date":"2026-12-22","session":"LOWER","exercise":"Leg Press","weight":130,"unit":"lb","reps":12,"created":"2026-12-22T01:00:00Z"},{"id":"old-2026-12-22-38","date":"2026-12-22","session":"LOWER","exercise":"Leg Press","weight":110,"unit":"lb","reps":12,"created":"2026-12-22T02:00:00Z"},{"id":"old-2026-12-22-39","date":"2026-12-22","session":"LOWER","exercise":"Leg Press","weight":110,"unit":"lb","reps":12,"created":"2026-12-22T03:00:00Z"},{"id":"old-2026-12-22-40","date":"2026-12-22","session":"LOWER","exercise":"Leg Extension","weight":80,"unit":"lb","reps":15,"created":"2026-12-22T01:00:00Z"},{"id":"old-2026-12-22-41","date":"2026-12-22","session":"LOWER","exercise":"Leg Extension","weight":100,"unit":"lb","reps":12,"created":"2026-12-22T02:00:00Z"},{"id":"old-2026-12-22-42","date":"2026-12-22","session":"LOWER","exercise":"Leg Extension","weight":100,"unit":"lb","reps":12,"created":"2026-12-22T03:00:00Z"},{"id":"old-2026-12-22-43","date":"2026-12-22","session":"LOWER","exercise":"Seated Leg Curl","weight":100,"unit":"lb","reps":12,"created":"2026-12-22T01:00:00Z"},{"id":"old-2026-12-22-44","date":"2026-12-22","session":"LOWER","exercise":"Seated Leg Curl","weight":120,"unit":"lb","reps":12,"created":"2026-12-22T02:00:00Z"},{"id":"old-2026-12-22-45","date":"2026-12-22","session":"LOWER","exercise":"Seated Leg Curl","weight":120,"unit":"lb","reps":12,"created":"2026-12-22T03:00:00Z"},{"id":"old-2026-12-23-46","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Lateral Raises – DB","weight":7.5,"unit":"kg","reps":5,"created":"2026-12-23T01:00:00Z"},{"id":"old-2026-12-23-47","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Lateral Raises – DB","weight":5,"unit":"kg","reps":6,"created":"2026-12-23T02:00:00Z"},{"id":"old-2026-12-23-48","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Lateral Raises – DB","weight":2.5,"unit":"kg","reps":6,"created":"2026-12-23T03:00:00Z"},{"id":"old-2026-12-23-49","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Preacher Curl","weight":50,"unit":"lb","reps":15,"created":"2026-12-23T01:00:00Z"},{"id":"old-2026-12-23-50","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Preacher Curl","weight":65,"unit":"lb","reps":15,"created":"2026-12-23T02:00:00Z"},{"id":"old-2026-12-23-51","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Preacher Curl","weight":70,"unit":"lb","reps":8,"created":"2026-12-23T03:00:00Z"},{"id":"old-2026-12-23-52","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Front Raises – Bar","weight":10,"unit":"kg","reps":15,"created":"2026-12-23T01:00:00Z"},{"id":"old-2026-12-23-53","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Front Raises – Bar","weight":10,"unit":"kg","reps":15,"created":"2026-12-23T02:00:00Z"},{"id":"old-2026-12-23-54","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Biceps Curl Machine","weight":25,"unit":"lb","reps":12,"created":"2026-12-23T01:00:00Z"},{"id":"old-2026-12-23-55","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Biceps Curl Machine","weight":25,"unit":"lb","reps":12,"created":"2026-12-23T02:00:00Z"},{"id":"old-2026-12-28-56","date":"2026-12-28","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":55,"unit":"lb","reps":15,"created":"2026-12-28T01:00:00Z"},{"id":"old-2026-12-28-57","date":"2026-12-28","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":70,"unit":"lb","reps":12,"created":"2026-12-28T02:00:00Z"},{"id":"old-2026-12-28-58","date":"2026-12-28","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":85,"unit":"lb","reps":12,"created":"2026-12-28T03:00:00Z"},{"id":"old-2026-12-28-59","date":"2026-12-28","session":"CHEST & BACK","exercise":"Lat Pulldown","weight":100,"unit":"lb","reps":7,"created":"2026-12-28T04:00:00Z"},{"id":"old-2026-12-28-60","date":"2026-12-28","session":"CHEST & BACK","exercise":"Low-to-High Chest Cable","weight":5,"unit":"lb","reps":12,"created":"2026-12-28T01:00:00Z"},{"id":"old-2026-12-28-61","date":"2026-12-28","session":"CHEST & BACK","exercise":"Low-to-High Chest Cable","weight":5,"unit":"lb","reps":12,"created":"2026-12-28T02:00:00Z"},{"id":"old-2026-12-28-62","date":"2026-12-28","session":"CHEST & BACK","exercise":"Low-to-High Chest Cable","weight":5,"unit":"lb","reps":12,"created":"2026-12-28T03:00:00Z"},{"id":"old-2026-12-28-63","date":"2026-12-28","session":"CHEST & BACK","exercise":"Close-Grip Seated Row","weight":5,"unit":"plates","reps":12,"created":"2026-12-28T01:00:00Z"},{"id":"old-2026-12-28-64","date":"2026-12-28","session":"CHEST & BACK","exercise":"Bench Press","weight":10,"unit":"kg","reps":12,"created":"2026-12-28T01:00:00Z"},{"id":"old-2026-12-28-65","date":"2026-12-28","session":"CHEST & BACK","exercise":"Bench Press","weight":12.5,"unit":"kg","reps":12,"created":"2026-12-28T02:00:00Z"},{"id":"old-2026-12-28-66","date":"2026-12-28","session":"CHEST & BACK","exercise":"Biceps Curl Machine","weight":25,"unit":"lb","reps":12,"created":"2026-12-28T01:00:00Z"},{"id":"old-2026-12-28-67","date":"2026-12-28","session":"CHEST & BACK","exercise":"Biceps Curl Machine","weight":25,"unit":"lb","reps":12,"created":"2026-12-28T02:00:00Z"},{"id":"old-2026-12-28-68","date":"2026-12-28","session":"CHEST & BACK","exercise":"Triceps Rope Pushdown","weight":25,"unit":"lb","reps":15,"created":"2026-12-28T01:00:00Z"},{"id":"old-2026-12-28-69","date":"2026-12-28","session":"CHEST & BACK","exercise":"Triceps Rope Pushdown","weight":30,"unit":"lb","reps":12,"created":"2026-12-28T02:00:00Z"},{"id":"added-2026-12-14-1","date":"2026-12-14","session":"LOWER + CARDIO","exercise":"Treadmill","weight":18,"unit":"min","reps":null,"setNo":1,"created":"2026-12-14T10:00:00Z","note":"Incline 7 · Speed 3"},{"id":"added-2026-12-16-2","date":"2026-12-16","session":"ARMS & SHOULDERS + CARDIO","exercise":"Treadmill","weight":10,"unit":"min","reps":null,"setNo":1,"created":"2026-12-16T10:00:00Z","note":"Incline 7.5 · Speed 3.5"},{"id":"added-2026-12-20-3","date":"2026-12-20","session":"CHEST & BACK + CARDIO","exercise":"Treadmill","weight":14,"unit":"min","reps":null,"setNo":1,"created":"2026-12-20T10:00:00Z","note":"Incline 7.5 · Speed 3.5"},{"id":"added-2026-12-28-4","date":"2026-12-28","session":"CHEST & BACK + CARDIO","exercise":"Treadmill","weight":15,"unit":"min","reps":null,"setNo":1,"created":"2026-12-28T10:00:00Z","note":"Incline 8 · Speed 3.5"},{"id":"added-2026-12-14-5","date":"2026-12-14","session":"LOWER","exercise":"Side Lunges","weight":20,"unit":"reps","reps":null,"setNo":1,"created":"2026-12-14T10:00:00Z"},{"id":"added-2026-12-15-6","date":"2026-12-15","session":"CHEST & BACK","exercise":"Dumbbell Biceps Curl","weight":7.5,"unit":"kg","reps":12,"setNo":1,"created":"2026-12-15T10:00:00Z","note":"Set count not specified in original log"},{"id":"added-2026-12-16-7","date":"2026-12-16","session":"ARMS & SHOULDERS + CORE","exercise":"Side Plank","weight":40,"unit":"sec","reps":null,"setNo":1,"created":"2026-12-16T10:00:00Z"},{"id":"added-2026-12-22-8","date":"2026-12-22","session":"LOWER","exercise":"Side Lunges","weight":20,"unit":"reps","reps":null,"setNo":1,"created":"2026-12-22T10:00:00Z"},{"id":"added-2026-12-22-9","date":"2026-12-22","session":"LOWER","exercise":"Hip Adduction","weight":85,"unit":"lb","reps":null,"setNo":1,"created":"2026-12-22T10:00:00Z","note":"3 sets; reps not specified"},{"id":"added-2026-12-22-10","date":"2026-12-22","session":"LOWER","exercise":"Hip Adduction","weight":85,"unit":"lb","reps":null,"setNo":2,"created":"2026-12-22T11:00:00Z","note":"3 sets; reps not specified"},{"id":"added-2026-12-22-11","date":"2026-12-22","session":"LOWER","exercise":"Hip Adduction","weight":85,"unit":"lb","reps":null,"setNo":3,"created":"2026-12-22T12:00:00Z","note":"3 sets; reps not specified"},{"id":"added-2026-12-22-12","date":"2026-12-22","session":"LOWER","exercise":"Horizontal Calf Raise","weight":110,"unit":"lb","reps":null,"setNo":1,"created":"2026-12-22T10:00:00Z","note":"3 sets; reps not specified"},{"id":"added-2026-12-22-13","date":"2026-12-22","session":"LOWER","exercise":"Horizontal Calf Raise","weight":110,"unit":"lb","reps":null,"setNo":2,"created":"2026-12-22T11:00:00Z","note":"3 sets; reps not specified"},{"id":"added-2026-12-22-14","date":"2026-12-22","session":"LOWER","exercise":"Horizontal Calf Raise","weight":110,"unit":"lb","reps":null,"setNo":3,"created":"2026-12-22T12:00:00Z","note":"3 sets; reps not specified"},{"id":"fix-2026-12-16-overhead-triceps","date":"2026-12-16","session":"ARMS & SHOULDERS","exercise":"Single Arm Overhead DB Triceps Extension","weight":2.5,"unit":"unspecified","reps":8,"note":"unit not confirmed in original log","created":"2026-12-16T23:00:00Z"},{"id":"fix-2026-12-23-triceps-1","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Triceps (exercise not specified)","weight":35,"unit":"lb","reps":12,"note":"exercise name not specified in original log","created":"2026-12-23T20:00:00Z"},{"id":"fix-2026-12-23-triceps-2","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Triceps (exercise not specified)","weight":35,"unit":"lb","reps":12,"note":"exercise name not specified in original log","created":"2026-12-23T20:01:00Z"},{"id":"fix-2026-12-23-triceps-3","date":"2026-12-23","session":"ARMS & SHOULDERS","exercise":"Triceps (exercise not specified)","weight":35,"unit":"lb","reps":12,"note":"exercise name not specified in original log","created":"2026-12-23T20:02:00Z"},{"id":"fix-2026-12-22-deadbug","date":"2026-12-22","session":"CORE","exercise":"Dead Bug","weight":2.5,"unit":"unspecified","reps":3,"note":"1 min; original notation: 2.5 × 3 × 1 min; unit not confirmed","created":"2026-12-22T23:00:00Z"},{"id":"fix-2026-12-15-front-raise","date":"2026-12-15","session":"ARMS & SHOULDERS","exercise":"Front Raises – Bar","weight":5,"unit":"kg","note":"reps and sets not recorded in original log","created":"2026-12-15T23:00:00Z"},{"id":"fix-2026-12-16-lateral-raise","date":"2026-12-16","session":"ARMS & SHOULDERS","exercise":"Lateral Raises – DB","weight":50,"unit":"unspecified","note":"original log only says 50; unit, reps and sets not confirmed","created":"2026-12-16T23:00:00Z"}];
-const DBKEY="replog.v2";
-let loadError=false;
-let db=load(), session="LOWER", exercise="", workoutDate=today(), selectedSessions=[];
+'use strict';
 const $=id=>document.getElementById(id);
-function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function normalizeExerciseNames(data){
- const rename={"Calf Raises":"Horizontal Calf Raise","Seated Row":"Wide Grip Row"};
- data.records=(Array.isArray(data.records)?data.records:[]).map(r=>({...r,exercise:rename[r.exercise]||r.exercise}));
- data.custom=data.custom||{}; data.renames=data.renames||{}; data.exerciseImages=data.exerciseImages||{}; data.hiddenExercises=data.hiddenExercises||{};
- Object.keys(data.custom).forEach(group=>{if(Array.isArray(data.custom[group]))data.custom[group]=[...new Set(data.custom[group].map(n=>rename[n]||n))]});
- Object.entries(data.renames).forEach(([oldName,newName])=>{data.records=data.records.map(r=>({...r,exercise:r.exercise===oldName?newName:r.exercise}));Object.keys(data.custom).forEach(g=>data.custom[g]=data.custom[g].map(n=>n===oldName?newName:n));Object.keys(DEFAULT_CATALOG).forEach(g=>DEFAULT_CATALOG[g]=DEFAULT_CATALOG[g].map(n=>n===oldName?newName:n));if(data.exerciseImages[oldName]&&!data.exerciseImages[newName])data.exerciseImages[newName]=data.exerciseImages[oldName];});
- return data;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+const ui={date:today(),auto:true,groups:[],exercise:'',busy:false};
+
+const exercise=n=>state.exercises.find(e=>e.name===n);
+const imageOf=e=>e&&(state.images[e.name]||e.asset)||'';
+const recordsOf=n=>state.records.filter(r=>r.exercise===n).sort(byTime);
+const listFor=groups=>state.exercises.filter(e=>!e.archived&&e.groups.some(g=>groups.includes(g))).sort((a,b)=>a.name.localeCompare(b.name));
+
+function toast(msg,bad){const t=$('toast');t.textContent=msg;t.className=bad?'bad':'';t.hidden=false;clearTimeout(t.timer);t.timer=setTimeout(()=>t.hidden=true,bad?8000:2200)}
+
+// Every change goes through here: stored first, shown only if storage succeeded.
+async function save(ops,done){
+  if(ui.busy)return false;ui.busy=true;
+  try{await write(ops);await reload();if(done)toast(done);return true}
+  catch(e){console.error(e);toast(`NOT SAVED: ${e&&e.name==='QuotaExceededError'?'phone storage is full.':(e&&e.message)||'storage error.'} Export a backup.`,true);return false}
+  finally{ui.busy=false}
 }
-function freshDb(){return {records:SEED_HISTORY.map(r=>({...r})),custom:{},renames:{},exerciseImages:{},seeded:true}}
-function load(){
- try{
-  const raw=localStorage.getItem(DBKEY);
-  if(!raw)return freshDb();
-  const data=JSON.parse(raw);
-  if(!data||!Array.isArray(data.records))throw Error("bad data");
-  // Built-in history is merged only once, so deleted sets stay deleted.
-  if(!data.seeded){const ids=new Set(data.records.map(r=>r.id));SEED_HISTORY.forEach(r=>{if(!ids.has(r.id))data.records.push({...r})});data.seeded=true;
-   const out=normalizeExerciseNames(data);try{localStorage.setItem(DBKEY,JSON.stringify(out))}catch{}return out}
-  return normalizeExerciseNames(data);
- }catch{loadError=true;return {records:[],custom:{},renames:{},exerciseImages:{},seeded:true}}
+
+/* Navigation (the Android back button steps back through screens) */
+const TABS={home:'home',list:'home',detail:'home',history:'history',reports:'reports',library:'library',backup:'backup'};
+function show(screen,push=true){
+  if(screen==='detail'&&!exercise(ui.exercise))screen='list';
+  if(screen==='list'&&!ui.groups.length)screen='home';
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===screen));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===TABS[screen]));
+  if(push&&history.state!==screen)history.pushState(screen,'');
+  $('sheet').hidden=true;render(screen);window.scrollTo(0,0);
 }
-function persist(){
- if(loadError){alert("Your saved log could not be read, so nothing will be written over it. Open History, export a backup, then import a good one.");return false}
- try{localStorage.setItem(DBKEY,JSON.stringify(db));return true}
- catch{alert("NOT SAVED: storage is full or blocked. Export a backup from History. Custom photos use the most space.");return false}
-}
-// Apply a change, and undo it if it cannot be stored.
-function commit(change){
- const before=JSON.stringify(db),catalog=JSON.stringify(DEFAULT_CATALOG);
- change();
- if(persist())return true;
- db=JSON.parse(before);Object.assign(DEFAULT_CATALOG,JSON.parse(catalog));return false;
-}
-const isLoad=unit=>["lb","kg","plates"].includes(unit);
-function syncRepsField(){const need=isLoad($("unitInput").value);$("repsInput").parentElement.hidden=!need;$("valueLabel").textContent=({min:"MINUTES",sec:"SECONDS",reps:"REPS"})[$("unitInput").value]||"WEIGHT"}
-function defaultUnit(name){const r=latest(name);if(r&&r.unit!=="unspecified")return r.unit;if(catalogFor("CARDIO").includes(name))return "min";return name==="Side Plank"?"sec":"lb"}
-function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function catalogFor(s){return [...new Set([...(DEFAULT_CATALOG[s]||[]),...(db.custom[s]||[])])].filter(n=>!(db.hiddenExercises||{})[n]).sort((a,b)=>a.localeCompare(b))}
-function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
-function dateLabel(d){return new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
-function recordLabel(r){let base;if(r.unit==="min"||r.unit==="sec")base=`${r.weight} ${r.unit}`;else if(r.unit==="reps")base=`${r.weight} reps`;else base=`${r.weight} ${r.unit}${r.reps?` × ${r.reps}`:""}`;return r.note?`${base} · ${r.note}`:base}
-function startWorkout(){
- workoutDate=$("workoutDate").value||today();
- selectedSessions=[...document.querySelectorAll("[data-group-check]:checked")].map(x=>x.value);
- if(!selectedSessions.length){$("startFeedback").textContent="Choose at least one workout type.";return}
- session=selectedSessions[0];renderExercises();show("exerciseScreen");
-}
-function openSession(s){session=s;selectedSessions=[s];renderExercises();show("exerciseScreen")}
-function renderExercises(){
- $("sessionTitle").textContent=selectedSessions.join(" + ");
- const list=[...new Set(selectedSessions.flatMap(catalogFor))];
- $("exerciseCount").textContent=list.length+" EXERCISES · "+dateLabel(workoutDate).toUpperCase();
- $("exerciseCards").innerHTML=list.map(name=>{let prev=latest(name);let subtitle=prev?`LAST: ${recordLabel({...prev,note:""})}`:"NO LOG YET";return `<div class="exercise-card-wrap"><button class="exercise-card" data-ex="${esc(name)}">${exerciseImage(name)?`<img class="exercise-thumb" src="${exerciseImage(name)}" alt="${esc(name)}" loading="lazy">`:""}<strong>${esc(name)}</strong><small>${esc(subtitle)}</small><span class="exercise-arrow">↗</span></button><button class="edit-exercise-btn" data-edit="${esc(name)}" aria-label="Edit ${esc(name)}">✎</button></div>`}).join("");
- document.querySelectorAll(".exercise-card").forEach(b=>b.onclick=()=>openExercise(b.dataset.ex));document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{e.stopPropagation();openEditModal(b.dataset.edit)});
-}
-function latest(name){return db.records.filter(r=>r.exercise===name&&r.weight!==null).sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created))[0]}
-function openExercise(name){exercise=name;session=selectedSessions.find(g=>catalogFor(g).includes(name))||session;$("detailGroup").textContent=session;$("detailExercise").textContent=name;renderDetail();show("detailScreen")}
-function renderDetail(){
- const imagePath=exerciseImage(exercise);const imageBox=$("detailExerciseImage");
- imageBox.hidden=false;imageBox.innerHTML=(imagePath?`<img src="${imagePath}" alt="${esc(exercise)}">`:"")+`<button class="edit-detail-btn" id="editCurrentExercise">EDIT NAME / PHOTO</button>`;
- $("editCurrentExercise").onclick=()=>openEditModal(exercise);
- let records=db.records.filter(r=>r.exercise===exercise&&r.weight!==null).sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created));
- let last=records[0];$("lastDate").textContent=last?dateLabel(last.date):"NO HISTORY";
- $("lastPerformance").innerHTML=last?`<strong>${esc(last.weight)} ${esc(last.unit)}</strong><br>${records.filter(r=>r.date===last.date).map(r=>`${esc(recordLabel(r))}`).join("　·　")}`:`<span class="no-record">No previous sets saved for this exercise. Choose NEW WEIGHT to log your first set.</span>`;
- let weights=[...new Map(records.map(r=>[`${r.weight}|${r.unit}`,r])).values()].slice(0,6);
- $("weightOptions").innerHTML=weights.length?weights.map(r=>`<button class="weight-option" data-weight="${esc(r.weight)}" data-unit="${esc(r.unit)}"><b>${esc(r.weight)}</b><small>${esc(r.unit)}${r.reps?` · ${r.reps} REPS`:""}</small></button>`).join(""):`<div class="no-record">No saved weights yet.</div>`;
- document.querySelectorAll(".weight-option").forEach(b=>b.onclick=()=>{document.querySelectorAll(".weight-option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("weightInput").value=b.dataset.weight;$("unitInput").value=b.dataset.unit;$("logPanel").hidden=false;syncRepsField();$("saveFeedback").textContent="";(isLoad(b.dataset.unit)?$("repsInput"):$("weightInput")).focus()});
- $("exerciseTodayLog").innerHTML=dayRecords(exercise).map((r,i)=>`<div class="today-set"><span>SET ${i+1}</span><b>${esc(recordLabel(r))}</b><button data-delete="${esc(r.id)}">×</button></div>`).join("")||`<p class="kicker">NO SETS LOGGED YET TODAY</p>`;
- $("todaySetCount").textContent=dayRecords(exercise).length+" SETS";
- document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{commit(()=>db.records=db.records.filter(r=>r.id!==b.dataset.delete));renderDetail()});
-}
-function dayRecords(name){return db.records.filter(r=>r.date===workoutDate&&r.exercise===name).sort((a,b)=>a.created.localeCompare(b.created))}
-function saveSet(){
- const w=Number($("weightInput").value),unit=$("unitInput").value,need=isLoad(unit),reps=need?Number($("repsInput").value):null;
- if(!unit){$("saveFeedback").textContent="Choose a unit.";return}
- if($("weightInput").value===""||!(need?w>=0:w>0)||(need&&!(reps>=1))){$("saveFeedback").textContent=need?"Enter a valid weight and rep count.":"Enter a value above zero.";return}
- const rows=dayRecords(exercise);
- if(!commit(()=>db.records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:workoutDate,session:selectedSessions.join(" + "),exercise,weight:w,unit,reps,setNo:rows.length+1,created:new Date().toISOString()}))){$("saveFeedback").textContent="Set not saved.";return}
- $("saveFeedback").textContent="SET SAVED ✓";$("repsInput").value="";$("logPanel").hidden=true;renderDetail();renderExercises();
-}
-function openAddModal(defaultSession=session){editingExercise=null;pendingExerciseImage=null;$('modalTitle').textContent="Add an exercise";$('newExerciseName').value="";$('newExerciseGroup').disabled=false;$('newExerciseGroup').innerHTML=Object.keys(DEFAULT_CATALOG).map(s=>`<option ${s===defaultSession?"selected":""}>${s}</option>`).join("");$('exercisePhoto').value="";$('photoPreview').innerHTML="";$('modalFeedback').textContent="";$('confirmAddExercise').textContent="ADD EXERCISE ↗";$('deleteExerciseBtn').hidden=true;$('modal').hidden=false}
-function openEditModal(name){editingExercise=name;pendingExerciseImage=null;$('modalTitle').textContent="Edit exercise";$('newExerciseName').value=name;$('newExerciseGroup').innerHTML=Object.keys(DEFAULT_CATALOG).map(s=>`<option ${catalogFor(s).includes(name)?"selected":""}>${s}</option>`).join("");$('newExerciseGroup').disabled=true;$('exercisePhoto').value="";let src=exerciseImage(name);$('photoPreview').innerHTML=src?`<img src="${src}" alt="Current exercise image">`:"<small>No image selected</small>";$('modalFeedback').textContent="";$('confirmAddExercise').textContent="SAVE CHANGES ↗";$('deleteExerciseBtn').hidden=false;$('modal').hidden=false}
-let editingExercise=null, pendingExerciseImage=null;
-$('exercisePhoto').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('modalFeedback').textContent="Please choose an image file.";return}try{pendingExerciseImage=await compressExerciseImage(f);$('photoPreview').innerHTML=`<img src="${pendingExerciseImage}" alt="Selected exercise image">`;$('modalFeedback').textContent="Photo ready to save."}catch{$('modalFeedback').textContent="Could not read this image."}};
-function compressExerciseImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const scale=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/webp',.82))};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('image'))};img.src=url})}
-function deleteExercise(){
- if(!editingExercise)return;
- const name=editingExercise;
- if(!confirm(`Remove "${name}" from your exercise library? Its previous workout records will be kept in History.`))return;
- const ok=commit(()=>{
-  db.hiddenExercises=db.hiddenExercises||{};db.hiddenExercises[name]=true;
-  Object.keys(db.custom||{}).forEach(g=>{db.custom[g]=(db.custom[g]||[]).filter(n=>n!==name)});
-  if(db.exerciseImages)delete db.exerciseImages[name];
- });
- if(!ok){$('modalFeedback').textContent="Could not delete. Your data was not changed.";return}
- $('modal').hidden=true;editingExercise=null;
- if(exercise===name){exercise="";$('logPanel').hidden=true;show("exerciseScreen")}
- renderExercises();renderRecent();renderHistory();
-}
-function addExercise(){let name=$('newExerciseName').value.trim(),s=$('newExerciseGroup').value;if(!name){$('modalFeedback').textContent="Enter an exercise name.";return}
- if(!editingExercise&&catalogFor(s).some(x=>x.toLowerCase()===name.toLowerCase())){$('modalFeedback').textContent="This exercise is already in the list.";return}
- let ok=true;
- if(editingExercise){const old=editingExercise;if(name!==old){const exists=Object.keys(DEFAULT_CATALOG).some(g=>catalogFor(g).some(n=>n.toLowerCase()===name.toLowerCase()&&n!==old));if(exists){$('modalFeedback').textContent="Another exercise already has this name.";return}ok=commit(()=>{db.renames=db.renames||{};db.renames[old]=name;Object.keys(DEFAULT_CATALOG).forEach(g=>DEFAULT_CATALOG[g]=DEFAULT_CATALOG[g].map(n=>n===old?name:n));Object.keys(db.custom||{}).forEach(g=>db.custom[g]=db.custom[g].map(n=>n===old?name:n));db.records=db.records.map(r=>({...r,exercise:r.exercise===old?name:r.exercise}));const oldPhoto=exerciseImage(old);if(oldPhoto){db.exerciseImages=db.exerciseImages||{};db.exerciseImages[name]=oldPhoto;delete db.exerciseImages[old]}if(pendingExerciseImage)db.exerciseImages[name]=pendingExerciseImage});}else if(pendingExerciseImage)ok=commit(()=>db.exerciseImages[name]=pendingExerciseImage);
- }else ok=commit(()=>{db.custom[s]=[...(db.custom[s]||[]),name];if(db.hiddenExercises)delete db.hiddenExercises[name];if(pendingExerciseImage)db.exerciseImages[name]=pendingExerciseImage});
- if(!ok){$('modalFeedback').textContent="Not saved.";return}
- pendingExerciseImage=null;$('modal').hidden=true;if(editingExercise){exercise=name;renderExercises();renderDetail()}else if($('exerciseScreen').classList.contains('active')){session=s;selectedSessions=[...new Set([...selectedSessions,s])];renderExercises()}else{session=s;openSession(s)}editingExercise=null}
-function renderRecent(){let dates=[...new Set(db.records.map(r=>r.date))].sort().reverse().slice(0,3);$("recentSessions").innerHTML=dates.length?dates.map(d=>{let rows=db.records.filter(r=>r.date===d);return `<div class="recent-item"><b>${dateLabel(d)}</b><small>${[...new Set(rows.map(r=>r.session))].join(" · ")} / ${rows.length} SETS</small></div>`}).join(""):`<p class="kicker">YOUR FIRST WORKOUT IS WAITING.</p>`}
-function renderHistory(){let dates=[...new Set(db.records.map(r=>r.date))].sort().reverse();$("historyList").innerHTML=dates.length?dates.map(d=>{let rows=db.records.filter(r=>r.date===d);return `<details class="history-day"><summary><span>${dateLabel(d)}</span><small>${rows.length} SETS</small></summary>${rows.map(r=>`<div class="history-line"><span>${esc(r.exercise)}<br><small>${esc(r.session)}</small></span><b>${esc(recordLabel(r))}</b></div>`).join("")}</details>`}).join(""):`<p class="kicker">NO WORKOUTS LOGGED YET.</p>`}
-function reportRows(){
- const from=$("reportFrom").value,to=$("reportTo").value;
- return db.records.filter(r=>(!from||r.date>=from)&&(!to||r.date<=to)).slice().sort((a,b)=>(a.date+a.created).localeCompare(b.date+b.created));
-}
-function csvCell(v){const s=String(v??"");return '"'+s.replace(/"/g,'""')+'"'}
-function exportReportCsv(){
- const rows=reportRows();
- const lines=[["Date","Session","Exercise","Value","Unit","Reps","Notes"],...rows.map(r=>[r.date,r.session,r.exercise,r.weight,r.unit,r.reps??"",r.note??""])];
- const csv="\uFEFF"+lines.map(row=>row.map(csvCell).join(",")).join("\r\n");
- const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=`replog-report-${today()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
-}
-function printReport(){
- const rows=reportRows();if(!rows.length){alert("No workout records found in this date range.");return}
- const from=$("reportFrom").value||"All dates",to=$("reportTo").value||"Present";
- const sessions=[...new Set(rows.map(r=>r.date))].length;
- const body=rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.session)}</td><td>${esc(r.exercise)}</td><td>${esc(recordLabel(r))}</td></tr>`).join("");
- const w=window.open("","_blank");if(!w){alert("Allow pop-ups to open the printable report.");return}
- w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>RepLog Training Report</title><style>body{font:14px Arial,sans-serif;color:#17202a;margin:32px}h1{margin-bottom:4px}p{color:#52606d}.summary{display:flex;gap:28px;margin:24px 0}.summary b{font-size:22px;display:block}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #d9dee5}th{background:#f0f3f6}@media print{body{margin:12mm}}</style></head><body><h1>RepLog – Training Report</h1><p>Period: ${esc(from)} to ${esc(to)} · Generated ${esc(today())}</p><div class="summary"><div><b>${sessions}</b>Workout days</div><div><b>${rows.length}</b>Logged sets / records</div></div><table><thead><tr><th>Date</th><th>Session</th><th>Exercise</th><th>Performance</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
-}
-document.querySelectorAll("[data-session]").forEach(b=>b.onclick=()=>openSession(b.dataset.session));
-$("backHome").onclick=()=>{renderRecent();show("homeScreen")};$("backExercises").onclick=()=>{renderExercises();show("exerciseScreen")};
-$("addExerciseHome").onclick=()=>openAddModal("LOWER");$("addExerciseFromList").onclick=()=>openAddModal(session);
-$("closeModal").onclick=()=>$("modal").hidden=true;$("confirmAddExercise").onclick=addExercise;$("deleteExerciseBtn").onclick=deleteExercise;$("dataBackupHome").onclick=()=>{renderHistory();show("historyScreen")};
-$("newWeightBtn").onclick=()=>{$("logPanel").hidden=false;$("weightInput").value="";$("repsInput").value="";$("saveFeedback").textContent="";$("unitInput").value=defaultUnit(exercise);syncRepsField();$("weightInput").focus()};
-$("unitInput").onchange=syncRepsField;
-$("cancelLog").onclick=()=>$("logPanel").hidden=true;$("saveSetBtn").onclick=saveSet;
-$("historyBtn").onclick=()=>{renderHistory();show("historyScreen")};$("allHistoryBtn").onclick=()=>{renderHistory();show("historyScreen")};$("historyBack").onclick=()=>{renderRecent();show("homeScreen")};
-$("reportFrom").value="2026-01-01";$("reportTo").value=today();
-$("reportCsvBtn").onclick=exportReportCsv;$("reportPrintBtn").onclick=printReport;
-$("exportBtn").onclick=()=>{let a=document.createElement("a"),text=loadError?localStorage.getItem(DBKEY)||"":JSON.stringify(db,null,2),u=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.href=u;a.download=`replog-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.records))throw 0;if(!confirm("Import this backup and replace the data currently stored on this device? Export a backup first if you want to keep the current data.")){e.target.value="";return}x.seeded=true;const next=normalizeExerciseNames(x),wasError=loadError;loadError=false;if(commit(()=>db=next)){renderHistory();renderRecent();alert("Backup imported.")}else loadError=wasError}catch{alert("Invalid backup file.")}e.target.value=""};
+const current=()=>document.querySelector('.screen.active').id;
+const render=s=>({home:renderHome,list:renderList,detail:renderDetail,history:renderHistory,reports:renderReports,library:renderLibrary,backup:renderBackup})[s]();
+addEventListener('popstate',e=>show(e.state||'home',false));
+
+function remember(){try{localStorage.setItem('replog.ui',JSON.stringify({groups:ui.groups,date:ui.date,day:today(),auto:ui.auto}))}catch{}}
+
+/* Home */
+const LOOK={'UPPER':['upper','↟','Upper body'],'LOWER':['lower','⌁','Lower body'],'CHEST & BACK':['chest','◫','Push + pull'],'ARMS & SHOULDERS':['arms','✳','Details & strength'],'CORE':['core','◎','Abs & stability'],'CARDIO':['cardio','⌁','Conditioning']};
 let installPrompt=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installAppBtn").hidden=false});
-$("installAppBtn").onclick=async()=>{if(!installPrompt){alert("On your phone, open the browser menu and choose Add to Home screen / Install app.");return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installAppBtn").hidden=true};
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-$("todayDate").textContent=dateLabel(today()).toUpperCase();$("workoutDate").value=today();$("bottomDate").textContent=today();$("startWorkoutBtn").onclick=startWorkout;renderRecent();
-if(loadError)alert("Your saved log could not be read. It has not been changed. Open History and export a backup before doing anything else.");
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
+function renderHome(){
+  $('date').value=ui.date;
+  $('todayPill').textContent=new Date().toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}).toUpperCase();
+  $('groups').innerHTML=GROUPS.map((g,i)=>{const [cls,sym,sub]=LOOK[g],on=ui.groups.includes(g);return `<button class="session-card ${cls}" data-group="${esc(g)}" aria-pressed="${on}"><span class="card-index">0${i+1}</span><span class="tick">${on?'✓':''}</span><span class="session-symbol">${sym}</span><strong>${esc(g)}</strong><small>${sub}</small></button>`}).join('');
+  $('go').disabled=!ui.groups.length;
+  const last=state.meta.lastBackup;
+  const age=last?Math.floor((Date.now()-new Date(last))/864e5):null;
+  $('reminder').hidden=age!==null&&age<7;
+  $('reminder').textContent=age===null?'No backup yet. Tap to back up your workouts.':`Last backup was ${age} days ago. Tap to back up.`;
+  const days=[...group([...state.records].sort(byTime),r=>r.date)].reverse().slice(0,3);
+  $('recent').innerHTML=days.map(([d,x])=>`<button class="row" data-day="${d}"><b>${dateLabel(d)}</b><small>${new Set(x.map(r=>r.exercise)).size} exercises · ${x.length} sets</small></button>`).join('')||'<p class="muted">Your first workout is waiting.</p>';
+}
+
+/* Exercise list */
+function card(e){
+  const all=recordsOf(e.name),last=all[all.length-1],img=imageOf(e),done=all.filter(r=>r.date===ui.date).length;
+  return `<button class="card" data-ex="${esc(e.name)}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<span class="noimg">R</span>'}<b>${esc(e.name)}</b><small>${last?'LAST: '+esc(setText(last,true)):'NO LOG YET'}</small>${done?`<i>${done} ✓</i>`:''}</button>`;
+}
+function renderList(){
+  $('listTitle').textContent=ui.groups.join(' + ');$('listDate').textContent=dateLabel(ui.date);
+  $('cards').innerHTML=listFor(ui.groups).map(card).join('')||'<p class="muted">No exercises in these categories yet.</p>';
+}
+
+/* Exercise detail and logging */
+const FIELDS={
+  strength:[['weight','Weight','decimal'],['unit'],['reps','Reps','numeric'],['sets','Sets','numeric']],
+  core:[['duration','Duration (sec)','numeric'],['reps','Reps','numeric'],['weight','Weight (optional)','decimal'],['unit'],['sets','Sets','numeric']],
+  cardio:[['minutes','Duration (min)','decimal'],['speed','Speed','decimal'],['incline','Incline','decimal'],['distance','Distance','decimal'],['distanceUnit'],['resistance','Resistance','decimal']]
+};
+const UNITS={unit:['Unit',['lb','kg','plates']],distanceUnit:['Distance unit',['km','mi','m']]};
+// Form values that reproduce a stored set (also reads v4 records).
+function values(r){
+  if(!r)return {};
+  const v={reps:r.reps,speed:r.speed,incline:r.incline,distance:r.distance,distanceUnit:r.distanceUnit,resistance:r.resistance,duration:r.duration};
+  if(r.unit==='min')v.minutes=r.weight;else if(r.unit==='sec')v.duration=r.weight;else if(r.unit==='reps')v.reps=r.weight;
+  else{v.weight=r.weight;if(isLoad(r.unit))v.unit=r.unit}
+  const old=/Incline ([\d.]+) · Speed ([\d.]+)/.exec(r.note||'');
+  if(old){v.incline??=Number(old[1]);v.speed??=Number(old[2])}
+  return v;
+}
+function renderForm(e,v){
+  $('fields').innerHTML=FIELDS[e.type].map(([k,label,mode])=>{
+    if(UNITS[k]){const [l,opts]=UNITS[k];return `<label>${l}<select name="${k}">${k==='unit'&&e.type==='core'?'<option value="">–</option>':''}${opts.map(o=>`<option ${v[k]===o?'selected':''}>${o}</option>`).join('')}</select></label>`}
+    const val=k==='sets'?1:v[k]??'';
+    return `<label>${label}<span class="step"><button type="button" data-step="-1" aria-label="Less">−</button><input name="${k}" inputmode="${mode}" value="${esc(val)}" autocomplete="off"><button type="button" data-step="1" aria-label="More">+</button></span></label>`}).join('');
+}
+function renderDetail(){
+  const e=exercise(ui.exercise);if(!e)return show('list');
+  const all=recordsOf(e.name),img=imageOf(e);
+  $('name').textContent=e.name;
+  $('photo').hidden=!img;if(img)$('photo').src=img;
+  const before=all.filter(r=>r.date<ui.date),prevDate=before.length?before[before.length-1].date:'';
+  const prev=all.filter(r=>r.date===prevDate);
+  $('last').innerHTML=prev.length?`<small>LAST PERFORMANCE · ${dateLabel(prevDate)}</small>${prev.map((r,i)=>`<div>${i+1}. ${esc(setText(r))}</div>`).join('')}`:'<small>LAST PERFORMANCE</small><div class="muted">No earlier sets for this exercise.</div>';
+  const key=r=>JSON.stringify(values(r));
+  const recent=e.type==='cardio'?[]:[...new Map([...all].reverse().filter(r=>r.weight!=null&&r.unit!=='unspecified').map(r=>[r.weight+'|'+r.unit,r])).values()].slice(0,6);
+  $('chips').innerHTML=recent.map(r=>`<button type="button" class="chip" data-v="${esc(key(r))}"><b>${esc(r.weight)}</b><small>${esc(r.unit)}${r.reps?` × ${r.reps}`:''}</small></button>`).join('');
+  const todays=all.filter(r=>r.date===ui.date);
+  renderForm(e,values(todays[todays.length-1]||all[all.length-1]));
+  const others=listFor(ui.groups.length?ui.groups:e.groups).filter(x=>x.name!==e.name);
+  $('superset').innerHTML='<option value="">No superset</option>'+others.map(x=>`<option>${esc(x.name)}</option>`).join('');
+  $('superset').value=todays.length?todays[todays.length-1].superset||'':'';
+  $('note').value='';
+  renderToday();
+}
+function setRow(r,i){return `<div class="set"><span>SET ${i+1}</span><b>${esc(setText(r))}</b><button data-delete="${esc(r.id)}" aria-label="Delete set">×</button></div>`}
+function renderToday(){
+  const x=recordsOf(ui.exercise).filter(r=>r.date===ui.date);
+  $('todayTitle').textContent=`${ui.date===today()?'TODAY':dateLabel(ui.date).toUpperCase()} · ${x.length} SETS`;
+  $('todaySets').innerHTML=x.map(setRow).join('');
+}
+async function saveSet(ev){
+  ev.preventDefault();
+  const e=exercise(ui.exercise),f=Object.fromEntries(new FormData($('log')));
+  const n=k=>{const s=String(f[k]??'').trim().replace(',','.');if(!s)return null;const v=Number(s);return Number.isFinite(v)&&(v>=0||k==='incline')?v:NaN};
+  const v={};for(const k of ['weight','reps','sets','duration','minutes','speed','incline','distance','resistance']){v[k]=n(k);if(Number.isNaN(v[k]))return toast('Check the numbers: one field is not valid.',true)}
+  const base={date:ui.date,exercise:e.name,session:(ui.groups.length?ui.groups:e.groups).join(' + ')};
+  let r;
+  if(e.type==='strength'){
+    if(v.weight===null||!(v.reps>=1))return toast('Enter a weight and reps.',true);
+    r={weight:v.weight,unit:f.unit,reps:v.reps};
+  }else if(e.type==='core'){
+    if(!v.duration&&!v.reps)return toast('Enter a duration or reps.',true);
+    if(v.weight!==null){if(!f.unit)return toast('Choose a unit for the weight.',true);r={weight:v.weight,unit:f.unit,reps:v.reps,duration:v.duration}}
+    else if(v.duration)r={weight:v.duration,unit:'sec',reps:v.reps};
+    else r={weight:v.reps,unit:'reps',reps:null};
+  }else{
+    if(!v.minutes&&!v.distance)return toast('Enter a duration or distance.',true);
+    r={weight:v.minutes,unit:'min',reps:null,speed:v.speed,incline:v.incline,distance:v.distance,distanceUnit:f.distanceUnit,resistance:v.resistance};
+  }
+  const sets=e.type==='cardio'?1:v.sets??1;
+  if(!Number.isInteger(sets)||sets<1||sets>20)return toast('Sets must be 1 to 20.',true);
+  if(f.note.trim())r.note=f.note.trim();if(f.superset)r.superset=f.superset;
+  const have=recordsOf(e.name).filter(x=>x.date===ui.date).length,now=Date.now();
+  const rows=Array.from({length:sets},(_,i)=>({id:uid(),...base,...r,setNo:have+i+1,created:new Date(now+i).toISOString()}));
+  if(await save(rows.map(x=>['records','put',x]),sets>1?`${sets} sets saved ✓`:'Set saved ✓')){$('note').value='';renderToday();askPersist()}
+}
+async function deleteSet(id){
+  const r=state.records.find(x=>x.id===id);
+  if(!r||!confirm(`Delete this set?\n${r.exercise}, ${dateLabel(r.date)}\n${setText(r)}`))return;
+  if(await save([['records','delete',id]],'Set deleted'))current()==='history'?renderHistory():renderToday();
+}
+
+/* History */
+function renderHistory(open){
+  const opened=new Set([...document.querySelectorAll('#days details[open]')].map(d=>d.dataset.date));if(open)opened.add(open);
+  $('days').innerHTML=[...group([...state.records].sort(byTime),r=>r.date)].reverse().map(([d,day])=>
+    `<details data-date="${d}" ${opened.has(d)?'open':''}><summary><b>${dateLabel(d)}</b><small>${esc([...new Set(day.flatMap(r=>String(r.session).split(' + ')))].join(' · '))} · ${day.length} sets</small></summary>${[...group(day,r=>r.exercise)].map(([n,x])=>`<h3>${esc(n)}</h3>${x.map(setRow).join('')}`).join('')}</details>`).join('')||'<p class="muted">No workouts logged yet.</p>';
+}
+
+/* Catalog */
+function renderLibrary(){
+  const q=$('search').value.toLowerCase(),match=e=>e.name.toLowerCase().includes(q);
+  const sorted=[...state.exercises].sort((a,b)=>a.name.localeCompare(b.name)).filter(match);
+  const row=e=>`<div class="lib">${imageOf(e)?`<img src="${esc(imageOf(e))}" alt="" loading="lazy">`:'<span class="noimg">R</span>'}<span><b>${esc(e.name)}</b><small>${esc(e.groups.join(' · '))}</small></span><button data-${e.archived?'restore':'edit'}="${esc(e.name)}">${e.archived?'Restore':'Edit'}</button></div>`;
+  $('catalog').innerHTML=sorted.filter(e=>!e.archived).map(row).join('');
+  const gone=sorted.filter(e=>e.archived);
+  $('deleted').innerHTML=gone.length?`<h2>Deleted exercises</h2><p class="muted">Their history is kept.</p>${gone.map(row).join('')}`:'';
+}
+let editing=null,photo=null;
+function openSheet(name){
+  editing=name?exercise(name):null;photo=null;
+  const groups=editing?editing.groups:ui.groups.slice(0,1);
+  $('sheetTitle').textContent=editing?'Edit exercise':'Add exercise';
+  $('exName').value=editing?editing.name:'';
+  $('exType').value=editing?editing.type:typeFor(groups);
+  $('exGroups').innerHTML=GROUPS.map(g=>`<label class="check"><input type="checkbox" value="${esc(g)}" ${groups.includes(g)?'checked':''}>${esc(g)}</label>`).join('');
+  $('exPhoto').value='';const src=imageOf(editing);$('preview').hidden=!src;if(src)$('preview').src=src;
+  $('exDelete').hidden=!editing;$('sheet').hidden=false;
+}
+function compress(file){return new Promise((ok,no)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const k=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    let out=c.toDataURL('image/webp',.8);if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/jpeg',.8);ok(out)};
+  img.onerror=()=>{URL.revokeObjectURL(url);no(Error('image'))};img.src=url})}
+async function saveExercise(ev){
+  ev.preventDefault();
+  const name=$('exName').value.trim().replace(/\s+/g,' '),groups=[...document.querySelectorAll('#exGroups input:checked')].map(x=>x.value),old=editing&&editing.name;
+  if(!name)return toast('Enter an exercise name.',true);
+  if(!groups.length)return toast('Choose at least one category.',true);
+  const clash=state.exercises.find(e=>e.name.toLowerCase()===name.toLowerCase()&&e.name!==old);
+  if(clash)return toast(clash.archived?`"${clash.name}" was deleted. Restore it from the list.`:'An exercise with this name already exists.',true);
+  const e={name,groups,type:$('exType').value,archived:false,asset:editing?editing.asset:''};
+  const ops=[['exercises','put',e]];
+  const image=photo||(old&&state.images[old]);
+  if(image)ops.push(['images','put',image,name]);
+  if(photo)e.asset='';
+  if(old&&old!==name){
+    ops.push(['exercises','delete',old],['images','delete',old]);
+    for(const r of state.records)if(r.exercise===old||r.superset===old)ops.push(['records','put',{...r,exercise:r.exercise===old?name:r.exercise,...(r.superset===old?{superset:name}:{})}]);
+  }
+  if(await save(ops,'Exercise saved ✓')){$('sheet').hidden=true;if(ui.exercise===old)ui.exercise=name;render(current())}
+}
+async function deleteExercise(){
+  const n=recordsOf(editing.name).length;
+  if(!confirm(`Delete "${editing.name}" from your exercise list?\n\nIts ${n} logged sets stay in History and reports. You can restore it later.`))return;
+  if(await save([['exercises','put',{...editing,archived:true}]],'Exercise deleted. History kept.')){$('sheet').hidden=true;current()==='detail'?show('list'):render(current())}
+}
+
+/* Reports */
+function inRange(){const m=$('month').value;return m?state.records.filter(r=>r.date.startsWith(m)):state.records}
+function chart(points){
+  if(points.length<2)return '';
+  const v=points.map(p=>p.best),lo=Math.min(...v),hi=Math.max(...v),x=i=>4+i*292/(v.length-1),y=n=>hi===lo?30:54-(n-lo)/(hi-lo)*48;
+  return `<svg viewBox="0 0 300 60" role="img" aria-label="Weight trend"><polyline points="${v.map((n,i)=>`${x(i)},${y(n)}`).join(' ')}"/>${v.map((n,i)=>`<circle cx="${x(i)}" cy="${y(n)}" r="3"/>`).join('')}</svg>`;
+}
+function renderReports(){
+  const months=[...new Set(state.records.map(r=>r.date.slice(0,7)))].sort().reverse(),sel=$('month').value;
+  $('month').innerHTML='<option value="">All time</option>'+months.map(m=>`<option>${m}</option>`).join('');$('month').value=months.includes(sel)?sel:'';
+  const s=summarize(inRange());
+  $('monthly').innerHTML='<tr><th>Month<th>Days<th>/week<th>Sets<th>Reps</tr>'+[...s.months].reverse().map(m=>`<tr><td>${m.month}<td>${m.days}<td>${m.perWeek}<td>${m.sets}<td>${m.reps}</tr>`).join('');
+  $('progress').innerHTML=s.progress.map(p=>{const a=p.points[0],b=p.points[p.points.length-1];return `<div class="panel"><b>${esc(p.name)}</b><small>Best ${Math.max(...p.points.map(x=>x.best))} ${p.unit} · ${p.points.length>1?`${a.best} → ${b.best} ${p.unit}`:`${a.best} ${p.unit} once`}</small>${chart(p.points)}</div>`}).join('')||'<p class="muted">No weighted sets in this period.</p>';
+}
+function download(name,text,type){
+  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function report(kind){
+  const rows=inRange(),m=$('month').value,tag=m||today();
+  if(!rows.length)return toast('Nothing to export yet.',true);
+  if(kind==='pdf')download(`replog-report-${tag}.pdf`,makePdf(rows,`${m||'All time'} · created ${today()}`),'application/pdf');
+  else download(`replog-${kind}-${tag}.csv`,(kind==='sets'?setsCsv:summaryCsv)(rows),'text/csv;charset=utf-8');
+}
+
+/* Backup and restore */
+async function renderBackup(){
+  const l=state.meta.lastBackup;
+  $('stats').textContent=`${state.records.length} sets · ${new Set(state.records.map(r=>r.date)).size} workout days · ${state.exercises.filter(e=>!e.archived).length} exercises · ${Object.keys(state.images).length} of your own photos`;
+  $('lastBackup').textContent=l?`Last backup: ${new Date(l).toLocaleString('en-US')}`:'No backup exported yet.';
+  const p=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false;
+  $('persist').textContent=p?'Protected storage: ON. The browser will not clear your data to free space.':'Protected storage: not granted yet. Install the app, then tap the button. Keep regular backups.';
+  $('askPersist').hidden=p;
+}
+async function askPersist(){try{if(navigator.storage&&navigator.storage.persist&&!await navigator.storage.persisted())await navigator.storage.persist()}catch{}}
+async function exportBackup(){
+  download(`replog-backup-${today()}.json`,JSON.stringify(makeBackup()),'application/json');
+  await save([['meta','put',new Date().toISOString(),'lastBackup']],'Backup downloaded. Check your Downloads folder.');
+  if(current()==='backup')renderBackup();
+}
+async function importBackup(ev){
+  const file=ev.target.files[0];ev.target.value='';if(!file)return;
+  let d;try{d=parseBackup(await file.text())}catch(e){return alert(e.message)}
+  const dates=d.records.map(r=>r.date).sort();
+  if(!confirm(`Restore "${file.name}"?\n\nBackup: ${d.records.length} sets, ${d.exercises.length} exercises${dates.length?`, ${dates[0]} to ${dates[dates.length-1]}`:''}.\nOn this phone now: ${state.records.length} sets.\n\nEverything on this phone will be REPLACED, not merged. Anything not in the backup is lost. To keep it, tap Cancel and export a backup first.`))return;
+  if(await save(replaceOps(d,{restored:new Date().toISOString(),v6merged:true}),'Backup restored ✓')){ui.exercise='';renderBackup()}
+}
+
+/* Events */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab)show(d.tab==='home'&&current()==='home'?'home':d.tab);
+  else if(d.group!==undefined){ui.groups=ui.groups.includes(d.group)?ui.groups.filter(g=>g!==d.group):GROUPS.filter(g=>g===d.group||ui.groups.includes(g));remember();renderHome()}
+  else if(d.ex!==undefined){ui.exercise=d.ex;show('detail')}
+  else if(d.delete!==undefined)deleteSet(d.delete);
+  else if(d.day){show('history');renderHistory(d.day)}
+  else if(d.edit!==undefined)openSheet(d.edit);
+  else if(d.restore!==undefined)save([['exercises','put',{...exercise(d.restore),archived:false}]],'Exercise restored ✓').then(ok=>ok&&renderLibrary());
+  else if(d.step){const i=b.parentElement.querySelector('input'),k=i.name,s=k==='weight'?2.5:k==='duration'?5:k==='speed'||k==='incline'?.5:k==='distance'?.1:1;
+    let v=Math.round(((Number(i.value.replace(',','.'))||0)+s*d.step)*100)/100;i.value=Math.max(k==='sets'?1:0,v)}
+  else if(d.v){const v=JSON.parse(d.v);for(const [k,x] of Object.entries(v)){const i=$('log').elements[k];if(i&&x!=null)i.value=x}document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}
+  else if(d.report)report(d.report);
+  else if(d.back!==undefined)history.back();
+  else if(d.add!==undefined)openSheet();
+});
+
+async function start(){
+  try{const p=JSON.parse(localStorage.getItem('replog.ui'));if(p){ui.groups=p.groups.filter(g=>GROUPS.includes(g));if(p.day===today()){ui.date=p.date;ui.auto=p.auto}}}catch{}
+  try{await initData()}catch(e){
+    console.error(e);
+    $('fatal').hidden=false;$('fatalText').textContent=`RepLog could not open your data: ${e.message||e.name}. Nothing has been changed or deleted.`;
+    let raw=null;try{raw=localStorage.getItem(LEGACY_KEY)}catch{}
+    $('rescue').hidden=!raw;$('rescue').onclick=()=>download('replog-old-data.json',raw,'application/json');
+    return;
+  }
+  $('date').onchange=()=>{ui.date=$('date').value||today();ui.auto=ui.date===today();remember()};
+  $('go').onclick=()=>show('list');
+  $('historyBtn').onclick=()=>show('history');$('allHistory').onclick=()=>show('history');$('dataLink').onclick=()=>show('backup');
+  $('install').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true};$('reminder').onclick=()=>show('backup');
+  $('log').onsubmit=saveSet;$('exForm').onsubmit=saveExercise;$('exDelete').onclick=deleteExercise;$('exClose').onclick=()=>$('sheet').hidden=true;
+  $('editThis').onclick=()=>openSheet(ui.exercise);
+  $('exPhoto').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{photo=await compress(f);$('preview').src=photo;$('preview').hidden=false}catch{toast('Could not read that image.',true)}};
+  $('search').oninput=renderLibrary;$('month').onchange=renderReports;
+  $('export').onclick=exportBackup;$('import').onchange=importBackup;
+  $('askPersist').onclick=async()=>{await askPersist();renderBackup()};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ui.auto&&ui.date!==today()){ui.date=today();if(current()!=='history')render(current())}});
+  history.replaceState('home','');show('home',false);document.body.classList.add('ready');askPersist();
+}
+start();
+
+/* Offline + safe updates: a new version waits until you tap Update. */
+if('serviceWorker' in navigator){
+  const offer=w=>{$('update').hidden=false;$('update').onclick=()=>w.postMessage('update')};
+  let had=!!navigator.serviceWorker.controller,reloading=false;
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    if(reg.waiting&&had)offer(reg.waiting);
+    reg.onupdatefound=()=>{const w=reg.installing;w.onstatechange=()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)}};
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+  }).catch(e=>console.warn('Offline mode unavailable',e));
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloading){reloading=true;location.reload()}had=true});
+}
